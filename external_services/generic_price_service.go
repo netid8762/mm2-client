@@ -26,17 +26,17 @@ func RetrieveUSDValIfSupported(coin string, expirePriceValidity int) (string, st
 		elapsed = helpers.DateToTimeElapsed(date)
 	}
 
-	//! LCW
-	if helpers.AsFloat(val) <= 0 || (expirePriceValidity > 0 && elapsed > expirePriceValidityF) {
-		val, date, provider = LcwRetrieveUSDValIfSupported(coin)
-		elapsed = helpers.DateToTimeElapsed(date)
-	}
-
 	//! Swapscope
 	if helpers.AsFloat(val) <= 0 || (expirePriceValidity > 0 && elapsed > expirePriceValidityF) {
 		val, date, provider = SwapscopeRetrieveUSDValIfSupported(coin)
 		elapsed = helpers.DateToTimeElapsed(date)
 	}
+
+        //! LCW
+        if helpers.AsFloat(val) <= 0 || (expirePriceValidity > 0 && elapsed > expirePriceValidityF) {
+                val, date, provider = LcwRetrieveUSDValIfSupported(coin)
+                elapsed = helpers.DateToTimeElapsed(date)
+        }
 
 	//! Forex
 	if helpers.AsFloat(val) <= 0 || (expirePriceValidity > 0 && elapsed > expirePriceValidityF) {
@@ -68,15 +68,15 @@ func RetrieveCEXRatesFromPair(base string, rel string) (string, bool, string, st
 		val, calculated, date, provider = CoinpaprikaRetrieveCEXRatesFromPair(base, rel)
 	}
 
-	//! LCW
-	if helpers.AsFloat(val) <= 0 {
-		val, calculated, date, provider = LcwRetrieveCEXRatesFromPair(base, rel)
-	}
-
 	//! Swapscope
 	if helpers.AsFloat(val) <= 0 {
 		val, calculated, date, provider = SwapscopeRetrieveCEXRatesFromPair(base, rel)
 	}
+
+        //! LCW
+        if helpers.AsFloat(val) <= 0 {
+                val, calculated, date, provider = LcwRetrieveCEXRatesFromPair(base, rel)
+        }
 
 	//! Verification
 	if helpers.AsFloat(val) > 0 {
@@ -125,12 +125,12 @@ func RetrievePercentChange24h(coin string) (string, string, string) {
 	}
 
 	if helpers.AsFloat(change24h) == 0 {
-		change24h, date, provider = LcwGetChange24h(coin)
-	}
-
-	if helpers.AsFloat(change24h) == 0 {
 		change24h, date, provider = SwapscopeGetChange24h(coin)
 	}
+
+        if helpers.AsFloat(change24h) == 0 {
+                change24h, date, provider = LcwGetChange24h(coin)
+        }
 
 	if helpers.AsFloat(change24h) != 0 {
 		return change24h, date, provider
